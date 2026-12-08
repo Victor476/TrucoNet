@@ -1,0 +1,14 @@
+services:
+  truconet-server:
+    build: .
+    container_name: truconet-server
+    ports:
+      - "8000:8000"
+    environment:
+      - INTERCEPT_WINDOW_MS=1000
+      - INTERCEPT_GRACE_MS=150
+      - RECONNECT_TIMEOUT_S=30
+      - LOG_PATH=/app/logs/events.jsonl
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
